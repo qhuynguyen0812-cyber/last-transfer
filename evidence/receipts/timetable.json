@@ -1,0 +1,112 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "ddb30c5039a5d3a862e68bd553021a63378ad748538adf0ff76ea3d155ccef17",
+    "stateRoot": "sha256-de5b1a2715e715c26081f189ec7ee2353926287f52ed8c84d3fe7f5ced63b332"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_653ce418f8ad46979d6df635",
+    "createdAt": "2026-12-14T11:31:35.805Z",
+    "imageId": "skills",
+    "byteSha256": "ddb30c5039a5d3a862e68bd553021a63378ad748538adf0ff76ea3d155ccef17",
+    "stateRoot": "sha256-de5b1a2715e715c26081f189ec7ee2353926287f52ed8c84d3fe7f5ced63b332",
+    "query": "quay night timetable scheduled list",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 8,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-de5b1a2715e715c26081f189ec7ee2353926287f52ed8c84d3fe7f5ced63b332",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "quay",
+              "phrase": false
+            },
+            {
+              "text": "night",
+              "phrase": false
+            },
+            {
+              "text": "timetable",
+              "phrase": false
+            },
+            {
+              "text": "scheduled",
+              "phrase": false
+            },
+            {
+              "text": "list",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-fcf73be54d78534ba7c0fe1de7f898b764cd36fe3314e8fba43ccc8f8bd721f2",
+      "hits": [
+        {
+          "objectId": "sha256-6027c69e0f2537d1c378fd9246b0a5269e1fa1dadba9c1fcba146427b976360e",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-24a5f6bef839b4668f5080b08f29bfc621f8d558c5cdfff946bfc11fcb3bad35"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-de5b1a2715e715c26081f189ec7ee2353926287f52ed8c84d3fe7f5ced63b332",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-fcf73be54d78534ba7c0fe1de7f898b764cd36fe3314e8fba43ccc8f8bd721f2",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-6027c69e0f2537d1c378fd9246b0a5269e1fa1dadba9c1fcba146427b976360e",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-0bad843d2616389b45560599b178cce0df6438b8dc3aa7985553826202a9b517"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-6027c69e0f2537d1c378fd9246b0a5269e1fa1dadba9c1fcba146427b976360e",
+        "start": 0,
+        "end": 699
+      }
+    ]
+  }
+}

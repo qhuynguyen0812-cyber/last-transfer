@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-19",
+  "arrival": "00:03:00",
+  "ready": 600,
+  "first": "2026-12-19/W9",
+  "margin": 180,
+  "choices": [
+    {
+      "run": "2026-12-19/W7",
+      "sourceTime": "00:09:59",
+      "at": 599,
+      "slack": -1,
+      "reason": "missed"
+    },
+    {
+      "run": "2026-12-18/W7",
+      "sourceTime": "24:10:00",
+      "at": 600,
+      "slack": 0,
+      "reason": "cancelled"
+    },
+    {
+      "run": "2026-12-19/W9",
+      "sourceTime": "00:13:00",
+      "at": 780,
+      "slack": 180,
+      "reason": "feasible"
+    },
+    {
+      "run": "2026-12-19/W8",
+      "sourceTime": "00:21:00",
+      "at": 1260,
+      "slack": 660,
+      "reason": "feasible"
+    }
+  ]
+}

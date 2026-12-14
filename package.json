@@ -1,0 +1,20 @@
+{
+  "name": "last-transfer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline Knolo pack for checking the last connection after midnight",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify": "node run.mjs verify",
+    "replay": "node run.mjs replay",
+    "build": "node run.mjs build"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  }
+}
