@@ -1,0 +1,120 @@
+{
+  "population": "Fictional Quay, every second from 00:00:00 through 00:30:00 inclusive",
+  "walkSeconds": {
+    "quay": 420,
+    "ridge": 60
+  },
+  "different": 901,
+  "sameRun": 300,
+  "neither": 600,
+  "blocks": [
+    {
+      "start": "00:00:00",
+      "end": "00:02:59",
+      "seconds": 180,
+      "first": "2026-12-19/W7",
+      "substituted": "2026-12-19/W7"
+    },
+    {
+      "start": "00:03:00",
+      "end": "00:06:00",
+      "seconds": 181,
+      "first": "2026-12-19/W9",
+      "substituted": "2026-12-19/W7"
+    },
+    {
+      "start": "00:06:01",
+      "end": "00:08:59",
+      "seconds": 179,
+      "first": "2026-12-19/W8",
+      "substituted": "2026-12-19/W7"
+    },
+    {
+      "start": "00:09:00",
+      "end": "00:12:00",
+      "seconds": 181,
+      "first": "2026-12-19/W8",
+      "substituted": "2026-12-19/W9"
+    },
+    {
+      "start": "00:12:01",
+      "end": "00:14:00",
+      "seconds": 120,
+      "first": "2026-12-19/W8",
+      "substituted": "2026-12-19/W8"
+    },
+    {
+      "start": "00:14:01",
+      "end": "00:20:00",
+      "seconds": 360,
+      "first": null,
+      "substituted": "2026-12-19/W8"
+    },
+    {
+      "start": "00:20:01",
+      "end": "00:30:00",
+      "seconds": 600,
+      "first": null,
+      "substituted": null
+    }
+  ],
+  "cases": [
+    {
+      "claims": [
+        [
+          "timetable",
+          "sha256-78e9c2675e742b71b4f27b6de24b8eecee57d75b9df36dbb9f93746726f2da34"
+        ],
+        [
+          "walking",
+          "sha256-ce120b56e10b540111440ff8b9335f60c951e0b82c22657c8dcfeffb264112c4"
+        ],
+        [
+          "dispatch",
+          "sha256-50cbd31ea381b6677bdb5dac287860029f52def9579dcfb721531ace240d8bee"
+        ]
+      ],
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "claims": [
+        [
+          "timetable",
+          "sha256-78e9c2675e742b71b4f27b6de24b8eecee57d75b9df36dbb9f93746726f2da34"
+        ],
+        [
+          "walking",
+          "sha256-f51767f7806fec3bd7cea6cb3b5440d0a3a80ac09403b3fb8a95d6dc2982931b"
+        ],
+        [
+          "dispatch",
+          "sha256-50cbd31ea381b6677bdb5dac287860029f52def9579dcfb721531ace240d8bee"
+        ]
+      ],
+      "result": {
+        "ok": false,
+        "reason": "wrong-bundle",
+        "role": "walking"
+      }
+    },
+    {
+      "claims": [
+        [
+          "timetable",
+          "sha256-78e9c2675e742b71b4f27b6de24b8eecee57d75b9df36dbb9f93746726f2da34"
+        ],
+        [
+          "walking",
+          "sha256-ce120b56e10b540111440ff8b9335f60c951e0b82c22657c8dcfeffb264112c4"
+        ]
+      ],
+      "result": {
+        "ok": false,
+        "reason": "missing-role",
+        "role": "dispatch"
+      }
+    }
+  ]
+}

@@ -7,7 +7,8 @@ import { questions, evidence, decide } from './route.mjs';
 const [mode = 'verify', arg, time] = process.argv.slice(2);
 const destination = arg === '--arrival' ? undefined : arg;
 if (arg === '--arrival') assert.ok(time && mode === 'verify', 'Use verify --arrival HH:MM:SS');
-assert.ok(['build', 'verify', 'replay'].includes(mode));
+assert.ok(['build', 'verify', 'replay', 'audit'].includes(mode));
+if (mode === 'audit') assert.equal(arg, undefined, 'Use the shipped evidence for this experiment');
 const create = mode === 'build';
 const out = destination
   ? resolve(destination)
@@ -97,6 +98,17 @@ if (mode === 'replay') {
   assert.deepEqual(json(join(rebuilt, 'pin.json')), pin, 'Rebuild changed the image pin');
   assert.equal(digest(join(rebuilt, 'skills.v5')), digest(image));
   console.log('Independent rebuild matched both pins.');
+}
+if (mode === 'audit' || mode === 'replay') {
+  const { experiment } = await import('./experiment.mjs');
+  const result = experiment(cards, checked);
+  assert.deepEqual(result, json(join(root, 'comparison.json')), 'Unexpected host comparison');
+  if (mode === 'audit') {
+    console.table(result.blocks);
+    console.log('Different decisions:', result.different);
+    console.log('Same departure:', result.sameRun, 'Both empty:', result.neither);
+    console.log('Rejected citation:', result.cases[1].result);
+  }
 }
 const selected = arg === '--arrival' ? decide(cards, time) : answer;
 console.log(JSON.stringify({ pin, answer: selected }, null, 2));
